@@ -118,10 +118,10 @@ flowchart LR
    - 把精力花在 `attention` 没走完的 Phase 2–4：**数据配比、WSD/Muon 训练、SFT + DPO、标准 Benchmark 评测、导出 HF/GGUF 本地推理**。
    - **收益**：真正拥有一个自己从零训出来、能聊天、有评测分数的 `Spark-150M / 300M`。
 
-2. **方案 B（技术深度最高）：`Spark` = 现代架构实验室（Dense + MLA + MoE 统一基准）**
-   - 用同一套极简、零冗余的训练与数据管线，只把 `Attention`（GQA / MLA / SWA）和 `MLP`（SwiGLU / DeepSeekMoE）做成清晰可插拔模块。
+2. **方案 B（技术深度最高）：`Spark` = 现代架构实验室（Dense + 深度革新 + MLA + MoE 统一基准）**
+   - 用同一套极简、零冗余的训练与数据管线，把 **深度连接**（标准残差 vs **Block AttnRes** / **Looped Core**）、**Attention**（GQA / MLA / SWA / NSA / Gated DeltaNet-2）和 **MLP**（SwiGLU / DeepSeekMoE）做成清晰可插拔模块。
    - 固定 100M–200M 激活参数、固定数据集和 token 预算，产出硬核的 **同算力架构对比实验报告**。
-   - **收益**：对 2025–2026 主流大模型核心技术（MLA、Aux-loss-free MoE、QK-Norm）形成源码级掌控。
+   - **收益**：对 2025–2026 主流大模型核心技术（Block AttnRes、Looped 隐空间推理、MLA、Aux-loss-free MoE、QK-Norm）形成源码级掌控。
 
 3. **方案 C（工程/性能导向）：`Spark` = 极速单卡/多卡训练引擎（类 `modded-nanogpt`）**
    - 以“达到目标 Val Loss（如 FineWeb-Edu 3.28）所需的最少壁钟时间 / 最少算力成本”为唯一北极星指标。
