@@ -16,6 +16,7 @@ From-scratch modern LLM implementation in PyTorch.
 - [算子语言（GPU Kernel DSL）历史与演进](docs/kernel-languages.md)
 - [LLM 推理引擎解析（重点：vLLM 与 SGLang）](docs/inference-engines.md)
 - [模型量化与推理加速算法拆解](docs/quantization-and-decoding.md)
+- [2025–2026 前沿 AI / LLM 新技术追踪](docs/frontier-2025-2026.md)
 
 ### Spark 项目规划与选型
 - [方向整理与路线对比](docs/directions.md)
