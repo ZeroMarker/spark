@@ -1,0 +1,117 @@
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+
+@dataclass
+class SparkConfig:
+    """Unified configuration for Spark baseline and 4-axis frontier plugins."""
+
+    # Fixed laboratory constants (shared across ablations)
+    vocab_size: int = 49_152
+    max_seq_len: int = 2048
+    tie_word_embeddings: bool = True
+
+    # Baseline Dense dimensions (aligned to 64/128 for Tensor Cores)
+    d_model: int = 768
+    n_layers: int = 12
+    n_heads: int = 12
+    n_kv_heads: int = 4
+    d_ff: int = 2048
+    norm_eps: float = 1e-6
+    use_qk_norm: bool = True
+    rope_theta: float = 100_000.0
+    init_std: float = 0.02
+
+    # Axis 1: Depth Residual Connection
+    residual_type: str = "standard"  # "standard" | "block_attnres"
+    attnres_block_size: int = 4
+
+    # Axis 2: Depth Recurrence
+    recurrence_type: str = "unrolled"  # "unrolled" | "looped"
+    prelude_layers: int = 2
+    core_layers: int = 4
+    loop_steps: int = 3
+    coda_layers: int = 2
+
+    # Axis 3: Channel Mixer (FFN / MoE)
+    ffn_type: str = "swiglu"  # "swiglu" | "deepseek_moe"
+    moe_num_routed: int = 16
+    moe_num_shared: int = 1
+    moe_top_k: int = 2
+    moe_expert_d_ff: int = 512
+    moe_balance_mode: str = "aux_loss_free"  # "aux_loss_free" | "aux_loss"
+    moe_bias_lr: float = 1e-3
+
+    # Axis 4: Sequence Mixer (Attention / Linear)
+    mixer_type: str = "gqa"  # "gqa" | "mla" | "nsa" | "deltanet2"
+    mla_kv_lora_rank: int = 192
+    mla_q_lora_rank: int = 384
+    mla_rope_dim: int = 32
+    nsa_window_size: int = 256
+    nsa_block_size: int = 64
+    nsa_top_k_blocks: int = 8
+    deltanet_hybrid_ratio: int = 3
+
+    # System / runtime switches
+    attn_backend: str = "sdpa"  # "flex" | "sdpa"
+    use_fused_ce: bool = False
+    use_grad_checkpoint: bool = False
+
+    def __post_init__(self) -> None:
+        if self.d_model % self.n_heads != 0:
+            raise ValueError(
+                f"d_model ({self.d_model}) must be divisible by n_heads ({self.n_heads})"
+            )
+        if self.n_heads % self.n_kv_heads != 0:
+            raise ValueError(
+                f"n_heads ({self.n_heads}) must be divisible by n_kv_heads ({self.n_kv_heads})"
+            )
+        if self.head_dim % 2 != 0:
+            raise ValueError(f"head_dim ({self.head_dim}) must be even for RoPE")
+        if self.attn_backend not in ("flex", "sdpa"):
+            raise ValueError(f"Unsupported attn_backend: {self.attn_backend}")
+
+    @property
+    def head_dim(self) -> int:
+        return self.d_model // self.n_heads
+
+    @property
+    def effective_layers(self) -> int:
+        if self.recurrence_type == "looped":
+            return self.prelude_layers + self.core_layers * self.loop_steps + self.coda_layers
+        return self.n_layers
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_yaml(cls, path: str | Path) -> SparkConfig:
+        raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+        section = raw.get("model", raw) if isinstance(raw, dict) else {}
+        return cls(**section)
+
+
+@dataclass
+class TrainConfig:
+    """Training recipe configuration (WSD + Decoupled AdamW / Muon)."""
+
+    seed: int = 42
+    micro_batch_size: int = 8
+    grad_accum_steps: int = 16
+    max_steps: int = 4000
+    warmup_steps: int = 100
+    decay_steps: int = 600
+    lr: float = 6e-4
+    min_lr: float = 0.0
+    weight_decay: float = 0.1
+    betas: tuple[float, float] = (0.9, 0.95)
+    grad_clip: float = 1.0
+    optimizer: str = "adamw"  # "adamw" | "muon"
+    muon_lr: float = 2e-2
+    dtype: str = "bfloat16"
+    compile_model: bool = True
