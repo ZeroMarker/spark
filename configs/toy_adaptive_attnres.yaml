@@ -1,0 +1,31 @@
+# Toy Lab: Adaptive Halting + Cross-Iteration AttnRes (recurrence x residual)
+# Compact configuration for fast CPU / single-GPU verification and ablation.
+model:
+  vocab_size: 256
+  max_seq_len: 128
+  tie_word_embeddings: true
+  d_model: 128
+  n_layers: 6
+  n_heads: 4
+  n_kv_heads: 2
+  d_ff: 384
+  norm_eps: 1.0e-6
+  use_qk_norm: true
+  rope_theta: 100000.0
+  residual_type: block_attnres
+  attnres_current_bias: 2.0
+  recurrence_type: adaptive_looped
+  prelude_layers: 1
+  core_layers: 1
+  loop_steps: 4
+  coda_layers: 1
+  halt_ponder_weight: 0.01
+  halt_step_cost_weight: 0.01
+  halt_prior_p: 0.5
+  halt_early_exit: false
+  halt_threshold: 0.99
+  mixer_type: gqa
+  ffn_type: swiglu
+  attn_backend: sdpa
+  use_fused_ce: false
+  use_grad_checkpoint: false

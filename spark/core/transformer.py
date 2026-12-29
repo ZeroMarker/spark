@@ -129,6 +129,9 @@ class SparkModel(nn.Module):
 
         if targets is not None:
             logits, loss = self._compute_loss(x, targets)
+            aux_loss = getattr(self.backbone, "last_aux_loss", None)
+            if aux_loss is not None:
+                loss = loss + aux_loss
             return logits, loss, new_caches
 
         logits = self.lm_head(x)

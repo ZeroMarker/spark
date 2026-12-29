@@ -30,13 +30,19 @@ class SparkConfig:
     # Axis 1: Depth Residual Connection
     residual_type: str = "standard"  # "standard" | "block_attnres"
     attnres_block_size: int = 4
+    attnres_current_bias: float = 2.0
 
     # Axis 2: Depth Recurrence
-    recurrence_type: str = "unrolled"  # "unrolled" | "looped"
+    recurrence_type: str = "unrolled"  # "unrolled" | "looped" | "adaptive_looped"
     prelude_layers: int = 2
     core_layers: int = 4
     loop_steps: int = 3
     coda_layers: int = 2
+    halt_ponder_weight: float = 0.01
+    halt_step_cost_weight: float = 0.0
+    halt_prior_p: float = 0.5
+    halt_early_exit: bool = False
+    halt_threshold: float = 0.99
 
     # Axis 3: Channel Mixer (FFN / MoE)
     ffn_type: str = "swiglu"  # "swiglu" | "deepseek_moe"
@@ -75,6 +81,20 @@ class SparkConfig:
             raise ValueError(f"head_dim ({self.head_dim}) must be even for RoPE")
         if self.attn_backend not in ("flex", "sdpa"):
             raise ValueError(f"Unsupported attn_backend: {self.attn_backend}")
+        if self.loop_steps < 1:
+            raise ValueError(f"loop_steps ({self.loop_steps}) must be >= 1")
+        if not (0.0 < self.halt_prior_p < 1.0):
+            raise ValueError(f"halt_prior_p ({self.halt_prior_p}) must be in (0, 1)")
+        if not (0.0 < self.halt_threshold <= 1.0):
+            raise ValueError(f"halt_threshold ({self.halt_threshold}) must be in (0, 1]")
+        if self.halt_ponder_weight < 0.0:
+            raise ValueError(
+                f"halt_ponder_weight ({self.halt_ponder_weight}) must be >= 0.0"
+            )
+        if self.halt_step_cost_weight < 0.0:
+            raise ValueError(
+                f"halt_step_cost_weight ({self.halt_step_cost_weight}) must be >= 0.0"
+            )
 
     @property
     def head_dim(self) -> int:
@@ -82,7 +102,7 @@ class SparkConfig:
 
     @property
     def effective_layers(self) -> int:
-        if self.recurrence_type == "looped":
+        if self.recurrence_type in ("looped", "adaptive_looped"):
             return self.prelude_layers + self.core_layers * self.loop_steps + self.coda_layers
         return self.n_layers
 
