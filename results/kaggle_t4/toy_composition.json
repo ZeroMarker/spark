@@ -1,0 +1,631 @@
+{
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "seed": 42,
+  "steps": 1800,
+  "batch_size": 128,
+  "optimizer": "AdamW",
+  "lr": 0.003,
+  "precision": "fp32",
+  "ops": [
+    [
+      1,
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  ],
+  "held_pair": [
+    0,
+    1
+  ],
+  "rows": [
+    {
+      "variant": "independent",
+      "config": {
+        "vocab_size": 26,
+        "max_seq_len": 20,
+        "tie_word_embeddings": true,
+        "d_model": 64,
+        "n_layers": 4,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "d_ff": 128,
+        "norm_eps": 1e-06,
+        "use_qk_norm": true,
+        "rope_theta": 100000.0,
+        "init_std": 0.02,
+        "residual_type": "standard",
+        "hyperbolic_c": 0.1,
+        "attnres_block_size": 4,
+        "attnres_current_bias": 2.0,
+        "recurrence_type": "unrolled",
+        "prelude_layers": 0,
+        "core_layers": 1,
+        "loop_steps": 4,
+        "loop_step_embedding": false,
+        "loop_anchor": 0.0,
+        "coda_layers": 0,
+        "halt_ponder_weight": 0.01,
+        "halt_step_cost_weight": 0.0,
+        "halt_prior_p": 0.5,
+        "halt_early_exit": false,
+        "halt_threshold": 0.99,
+        "ffn_type": "swiglu",
+        "moe_num_routed": 16,
+        "moe_num_shared": 1,
+        "moe_top_k": 2,
+        "moe_expert_d_ff": 512,
+        "moe_balance_mode": "aux_loss_free",
+        "moe_bias_lr": 0.001,
+        "moe_aux_weight": 0.01,
+        "mixer_type": "gqa",
+        "rg_window_size": 32,
+        "rg_block_size": 4,
+        "mla_kv_lora_rank": 192,
+        "mla_q_lora_rank": 384,
+        "mla_rope_dim": 32,
+        "nsa_window_size": 256,
+        "nsa_block_size": 64,
+        "nsa_top_k_blocks": 8,
+        "deltanet_hybrid_ratio": 3,
+        "attn_backend": "sdpa",
+        "use_fused_ce": false,
+        "use_grad_checkpoint": false
+      },
+      "parameters": 149824,
+      "metrics": {
+        "seen": {
+          "2": {
+            "n": 2048,
+            "exact": 2048,
+            "correct_positions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2048
+            ]
+          },
+          "3": {
+            "n": 2048,
+            "exact": 1990,
+            "correct_positions": [
+              0,
+              0,
+              2,
+              2,
+              8,
+              46,
+              1990
+            ]
+          },
+          "4": {
+            "n": 2048,
+            "exact": 1379,
+            "correct_positions": [
+              0,
+              0,
+              7,
+              30,
+              167,
+              465,
+              1379
+            ]
+          }
+        },
+        "held": {
+          "2": {
+            "n": 2048,
+            "exact": 0,
+            "correct_positions": [
+              0,
+              168,
+              1710,
+              170,
+              0,
+              0,
+              0
+            ]
+          },
+          "3": {
+            "n": 2048,
+            "exact": 3,
+            "correct_positions": [
+              0,
+              19,
+              656,
+              799,
+              507,
+              64,
+              3
+            ]
+          },
+          "4": {
+            "n": 2048,
+            "exact": 60,
+            "correct_positions": [
+              2,
+              62,
+              853,
+              606,
+              249,
+              216,
+              60
+            ]
+          }
+        },
+        "long": {
+          "5": {
+            "n": 2048,
+            "exact": 4,
+            "correct_positions": [
+              365,
+              149,
+              240,
+              476,
+              635,
+              179,
+              4
+            ]
+          },
+          "6": {
+            "n": 2048,
+            "exact": 38,
+            "correct_positions": [
+              321,
+              461,
+              536,
+              344,
+              260,
+              88,
+              38
+            ]
+          },
+          "7": {
+            "n": 2048,
+            "exact": 0,
+            "correct_positions": [
+              766,
+              614,
+              391,
+              201,
+              72,
+              4,
+              0
+            ]
+          },
+          "8": {
+            "n": 2048,
+            "exact": 20,
+            "correct_positions": [
+              604,
+              728,
+              463,
+              149,
+              59,
+              25,
+              20
+            ]
+          }
+        }
+      }
+    },
+    {
+      "variant": "shared",
+      "config": {
+        "vocab_size": 26,
+        "max_seq_len": 20,
+        "tie_word_embeddings": true,
+        "d_model": 64,
+        "n_layers": 4,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "d_ff": 128,
+        "norm_eps": 1e-06,
+        "use_qk_norm": true,
+        "rope_theta": 100000.0,
+        "init_std": 0.02,
+        "residual_type": "standard",
+        "hyperbolic_c": 0.1,
+        "attnres_block_size": 4,
+        "attnres_current_bias": 2.0,
+        "recurrence_type": "looped",
+        "prelude_layers": 0,
+        "core_layers": 1,
+        "loop_steps": 4,
+        "loop_step_embedding": false,
+        "loop_anchor": 0.0,
+        "coda_layers": 0,
+        "halt_ponder_weight": 0.01,
+        "halt_step_cost_weight": 0.0,
+        "halt_prior_p": 0.5,
+        "halt_early_exit": false,
+        "halt_threshold": 0.99,
+        "ffn_type": "swiglu",
+        "moe_num_routed": 16,
+        "moe_num_shared": 1,
+        "moe_top_k": 2,
+        "moe_expert_d_ff": 512,
+        "moe_balance_mode": "aux_loss_free",
+        "moe_bias_lr": 0.001,
+        "moe_aux_weight": 0.01,
+        "mixer_type": "gqa",
+        "rg_window_size": 32,
+        "rg_block_size": 4,
+        "mla_kv_lora_rank": 192,
+        "mla_q_lora_rank": 384,
+        "mla_rope_dim": 32,
+        "nsa_window_size": 256,
+        "nsa_block_size": 64,
+        "nsa_top_k_blocks": 8,
+        "deltanet_hybrid_ratio": 3,
+        "attn_backend": "sdpa",
+        "use_fused_ce": false,
+        "use_grad_checkpoint": false
+      },
+      "parameters": 38752,
+      "metrics": {
+        "seen": {
+          "2": {
+            "n": 2048,
+            "exact": 1945,
+            "correct_positions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              103,
+              1945
+            ]
+          },
+          "3": {
+            "n": 2048,
+            "exact": 1930,
+            "correct_positions": [
+              0,
+              0,
+              0,
+              0,
+              3,
+              115,
+              1930
+            ]
+          },
+          "4": {
+            "n": 2048,
+            "exact": 1194,
+            "correct_positions": [
+              1,
+              6,
+              27,
+              71,
+              233,
+              516,
+              1194
+            ]
+          }
+        },
+        "held": {
+          "2": {
+            "n": 2048,
+            "exact": 0,
+            "correct_positions": [
+              0,
+              656,
+              1379,
+              13,
+              0,
+              0,
+              0
+            ]
+          },
+          "3": {
+            "n": 2048,
+            "exact": 76,
+            "correct_positions": [
+              0,
+              33,
+              817,
+              664,
+              361,
+              97,
+              76
+            ]
+          },
+          "4": {
+            "n": 2048,
+            "exact": 113,
+            "correct_positions": [
+              1,
+              82,
+              742,
+              556,
+              219,
+              335,
+              113
+            ]
+          }
+        },
+        "long": {
+          "5": {
+            "n": 2048,
+            "exact": 33,
+            "correct_positions": [
+              186,
+              226,
+              323,
+              512,
+              516,
+              252,
+              33
+            ]
+          },
+          "6": {
+            "n": 2048,
+            "exact": 15,
+            "correct_positions": [
+              360,
+              565,
+              484,
+              378,
+              180,
+              66,
+              15
+            ]
+          },
+          "7": {
+            "n": 2048,
+            "exact": 0,
+            "correct_positions": [
+              583,
+              700,
+              474,
+              218,
+              59,
+              14,
+              0
+            ]
+          },
+          "8": {
+            "n": 2048,
+            "exact": 2,
+            "correct_positions": [
+              672,
+              713,
+              461,
+              145,
+              44,
+              11,
+              2
+            ]
+          }
+        }
+      }
+    },
+    {
+      "variant": "numbered",
+      "config": {
+        "vocab_size": 26,
+        "max_seq_len": 20,
+        "tie_word_embeddings": true,
+        "d_model": 64,
+        "n_layers": 4,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "d_ff": 128,
+        "norm_eps": 1e-06,
+        "use_qk_norm": true,
+        "rope_theta": 100000.0,
+        "init_std": 0.02,
+        "residual_type": "standard",
+        "hyperbolic_c": 0.1,
+        "attnres_block_size": 4,
+        "attnres_current_bias": 2.0,
+        "recurrence_type": "looped",
+        "prelude_layers": 0,
+        "core_layers": 1,
+        "loop_steps": 4,
+        "loop_step_embedding": true,
+        "loop_anchor": 0.0,
+        "coda_layers": 0,
+        "halt_ponder_weight": 0.01,
+        "halt_step_cost_weight": 0.0,
+        "halt_prior_p": 0.5,
+        "halt_early_exit": false,
+        "halt_threshold": 0.99,
+        "ffn_type": "swiglu",
+        "moe_num_routed": 16,
+        "moe_num_shared": 1,
+        "moe_top_k": 2,
+        "moe_expert_d_ff": 512,
+        "moe_balance_mode": "aux_loss_free",
+        "moe_bias_lr": 0.001,
+        "moe_aux_weight": 0.01,
+        "mixer_type": "gqa",
+        "rg_window_size": 32,
+        "rg_block_size": 4,
+        "mla_kv_lora_rank": 192,
+        "mla_q_lora_rank": 384,
+        "mla_rope_dim": 32,
+        "nsa_window_size": 256,
+        "nsa_block_size": 64,
+        "nsa_top_k_blocks": 8,
+        "deltanet_hybrid_ratio": 3,
+        "attn_backend": "sdpa",
+        "use_fused_ce": false,
+        "use_grad_checkpoint": false
+      },
+      "parameters": 39008,
+      "metrics": {
+        "seen": {
+          "2": {
+            "n": 2048,
+            "exact": 2048,
+            "correct_positions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2048
+            ]
+          },
+          "3": {
+            "n": 2048,
+            "exact": 2040,
+            "correct_positions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              2040
+            ]
+          },
+          "4": {
+            "n": 2048,
+            "exact": 1416,
+            "correct_positions": [
+              0,
+              2,
+              2,
+              17,
+              120,
+              491,
+              1416
+            ]
+          }
+        },
+        "held": {
+          "2": {
+            "n": 2048,
+            "exact": 0,
+            "correct_positions": [
+              0,
+              18,
+              474,
+              1327,
+              228,
+              1,
+              0
+            ]
+          },
+          "3": {
+            "n": 2048,
+            "exact": 0,
+            "correct_positions": [
+              0,
+              132,
+              558,
+              906,
+              450,
+              2,
+              0
+            ]
+          },
+          "4": {
+            "n": 2048,
+            "exact": 98,
+            "correct_positions": [
+              148,
+              170,
+              596,
+              631,
+              195,
+              210,
+              98
+            ]
+          }
+        },
+        "long": {
+          "5": {
+            "n": 2048,
+            "exact": 13,
+            "correct_positions": [
+              238,
+              234,
+              346,
+              522,
+              490,
+              205,
+              13
+            ]
+          },
+          "6": {
+            "n": 2048,
+            "exact": 3,
+            "correct_positions": [
+              412,
+              648,
+              539,
+              292,
+              120,
+              34,
+              3
+            ]
+          },
+          "7": {
+            "n": 2048,
+            "exact": 0,
+            "correct_positions": [
+              582,
+              884,
+              402,
+              136,
+              34,
+              10,
+              0
+            ]
+          },
+          "8": {
+            "n": 2048,
+            "exact": 1,
+            "correct_positions": [
+              660,
+              1060,
+              283,
+              41,
+              3,
+              0,
+              1
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
