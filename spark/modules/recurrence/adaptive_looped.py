@@ -7,6 +7,7 @@ from torch import nn
 from torch.utils.checkpoint import checkpoint
 
 from spark.config import SparkConfig
+from spark.core.cache import LayerCache
 from spark.core.norm import RMSNorm
 from spark.core.registry import RECURRENCE_REGISTRY
 from spark.modules.recurrence.unrolled import TransformerBlock
@@ -73,6 +74,11 @@ class AdaptiveLoopedStack(nn.Module):
         prior = self._build_geometric_prior(config.loop_steps, config.halt_prior_p)
         self.register_buffer("halt_prior", prior, persistent=False)
 
+        # Update in place during warmup so torch.compile can reuse the graph.
+        self.register_buffer(
+            "step_cost_weight", torch.tensor(float(config.halt_step_cost_weight)), persistent=False
+        )
+
         # Latest diagnostic tensors (non-persistent runtime state).
         self.last_aux_loss: torch.Tensor | None = None
         self.last_metrics: dict[str, torch.Tensor] = {}
@@ -98,9 +104,9 @@ class AdaptiveLoopedStack(nn.Module):
         cos: torch.Tensor,
         sin: torch.Tensor,
         attn_mask: Any,
-        layer_cache: tuple[torch.Tensor, torch.Tensor] | None,
+        layer_cache: LayerCache | None,
         use_cache: bool,
-    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor] | None]:
+    ) -> tuple[torch.Tensor, LayerCache | None]:
         if self.use_grad_checkpoint and self.training and not use_cache:
             return checkpoint(
                 block,
@@ -127,10 +133,10 @@ class AdaptiveLoopedStack(nn.Module):
         cos: torch.Tensor,
         sin: torch.Tensor,
         attn_mask: Any = None,
-        kv_caches: list[tuple[torch.Tensor, torch.Tensor]] | None = None,
+        kv_caches: list[LayerCache] | None = None,
         use_cache: bool = False,
-    ) -> tuple[torch.Tensor, list[tuple[torch.Tensor, torch.Tensor]] | None]:
-        new_caches: list[tuple[torch.Tensor, torch.Tensor]] | None = [] if use_cache else None
+    ) -> tuple[torch.Tensor, list[LayerCache] | None]:
+        new_caches: list[LayerCache] | None = [] if use_cache else None
         cache_idx = 0
 
         # 1. Prelude
@@ -214,7 +220,7 @@ class AdaptiveLoopedStack(nn.Module):
         if self.config.halt_ponder_weight > 0.0:
             aux_loss = self.config.halt_ponder_weight * kl
         if self.config.halt_step_cost_weight > 0.0:
-            step_term = self.config.halt_step_cost_weight * mean_steps
+            step_term = self.step_cost_weight * mean_steps
             aux_loss = step_term if aux_loss is None else aux_loss + step_term
         self.last_aux_loss = aux_loss
 

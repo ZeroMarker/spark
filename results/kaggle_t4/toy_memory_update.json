@@ -1,0 +1,102 @@
+{
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "seed": 42,
+  "steps": 1500,
+  "groups_per_step": 16,
+  "test_groups": 2048,
+  "conditions": [
+    "original",
+    "target",
+    "unrelated",
+    "deleted"
+  ],
+  "results": [
+    {
+      "mixer": "gqa",
+      "gap": 48,
+      "hits": [
+        503,
+        517,
+        508,
+        2048
+      ],
+      "both_correct": 19,
+      "changed_irrelevant": 282,
+      "false_delete": 0,
+      "passed": false
+    },
+    {
+      "mixer": "gqa_sliding_window",
+      "gap": 48,
+      "hits": [
+        533,
+        1373,
+        518,
+        1160
+      ],
+      "both_correct": 296,
+      "changed_irrelevant": 855,
+      "false_delete": 0,
+      "passed": false
+    },
+    {
+      "mixer": "gqa",
+      "gap": 8,
+      "hits": [
+        884,
+        2043,
+        655,
+        2048
+      ],
+      "both_correct": 882,
+      "changed_irrelevant": 1176,
+      "false_delete": 0,
+      "passed": false
+    },
+    {
+      "mixer": "gqa_sliding_window",
+      "gap": 8,
+      "hits": [
+        891,
+        2048,
+        681,
+        2048
+      ],
+      "both_correct": 891,
+      "changed_irrelevant": 984,
+      "false_delete": 0,
+      "passed": false
+    },
+    {
+      "mixer": "gqa",
+      "gap": 0,
+      "hits": [
+        880,
+        2043,
+        489,
+        2048
+      ],
+      "both_correct": 879,
+      "changed_irrelevant": 1674,
+      "false_delete": 0,
+      "passed": false
+    },
+    {
+      "mixer": "gqa_sliding_window",
+      "gap": 0,
+      "hits": [
+        878,
+        2042,
+        708,
+        2048
+      ],
+      "both_correct": 875,
+      "changed_irrelevant": 931,
+      "false_delete": 0,
+      "passed": false
+    }
+  ]
+}

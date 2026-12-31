@@ -9,6 +9,9 @@ build/
 runs/
 checkpoints/
 data/
+!spark/data/
+spark/data/*
+!spark/data/*.py
 *.bin
 *.safetensors
 .DS_Store

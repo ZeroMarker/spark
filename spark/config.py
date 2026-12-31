@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -28,7 +29,8 @@ class SparkConfig:
     init_std: float = 0.02
 
     # Axis 1: Depth Residual Connection
-    residual_type: str = "standard"  # "standard" | "block_attnres"
+    residual_type: str = "standard"
+    hyperbolic_c: float = 0.1
     attnres_block_size: int = 4
     attnres_current_bias: float = 2.0
 
@@ -37,6 +39,8 @@ class SparkConfig:
     prelude_layers: int = 2
     core_layers: int = 4
     loop_steps: int = 3
+    loop_step_embedding: bool = False
+    loop_anchor: float = 0.0
     coda_layers: int = 2
     halt_ponder_weight: float = 0.01
     halt_step_cost_weight: float = 0.0
@@ -52,9 +56,12 @@ class SparkConfig:
     moe_expert_d_ff: int = 512
     moe_balance_mode: str = "aux_loss_free"  # "aux_loss_free" | "aux_loss"
     moe_bias_lr: float = 1e-3
+    moe_aux_weight: float = 0.01
 
     # Axis 4: Sequence Mixer (Attention / Linear)
-    mixer_type: str = "gqa"  # "gqa" | "mla" | "nsa" | "deltanet2"
+    mixer_type: str = "gqa"
+    rg_window_size: int = 32
+    rg_block_size: int = 4
     mla_kv_lora_rank: int = 192
     mla_q_lora_rank: int = 384
     mla_rope_dim: int = 32
@@ -81,6 +88,10 @@ class SparkConfig:
             raise ValueError(f"head_dim ({self.head_dim}) must be even for RoPE")
         if self.attn_backend not in ("flex", "sdpa"):
             raise ValueError(f"Unsupported attn_backend: {self.attn_backend}")
+        if self.rg_window_size < 1 or self.rg_block_size < 2:
+            raise ValueError("rg_window_size must be positive and rg_block_size at least 2")
+        if not math.isfinite(self.hyperbolic_c) or self.hyperbolic_c <= 0:
+            raise ValueError("hyperbolic_c must be finite and positive")
         if self.loop_steps < 1:
             raise ValueError(f"loop_steps ({self.loop_steps}) must be >= 1")
         if not (0.0 < self.halt_prior_p < 1.0):

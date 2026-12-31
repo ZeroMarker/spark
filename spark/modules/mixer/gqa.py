@@ -38,6 +38,20 @@ class GQAAttention(nn.Module):
             self.q_norm = None
             self.k_norm = None
 
+    def _project(self, x, cos, sin):
+        bsz, seq_len, _ = x.shape
+        q = self.q_proj(x).view(bsz, seq_len, self.n_heads, self.head_dim).transpose(1, 2)
+        k = self.k_proj(x).view(bsz, seq_len, self.n_kv_heads, self.head_dim).transpose(1, 2)
+        v = self.v_proj(x).view(bsz, seq_len, self.n_kv_heads, self.head_dim).transpose(1, 2)
+
+        # QK-Norm strictly BEFORE RoPE (preserves rotational orthogonality)
+        if self.q_norm is not None and self.k_norm is not None:
+            q = self.q_norm(q)
+            k = self.k_norm(k)
+
+        q, k = apply_rotary_emb(q, k, cos, sin)
+        return q, k, v
+
     def forward(
         self,
         x: torch.Tensor,
@@ -49,16 +63,7 @@ class GQAAttention(nn.Module):
     ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor] | None]:
         bsz, seq_len, _ = x.shape
 
-        q = self.q_proj(x).view(bsz, seq_len, self.n_heads, self.head_dim).transpose(1, 2)
-        k = self.k_proj(x).view(bsz, seq_len, self.n_kv_heads, self.head_dim).transpose(1, 2)
-        v = self.v_proj(x).view(bsz, seq_len, self.n_kv_heads, self.head_dim).transpose(1, 2)
-
-        # QK-Norm strictly BEFORE RoPE (preserves rotational orthogonality)
-        if self.q_norm is not None and self.k_norm is not None:
-            q = self.q_norm(q)
-            k = self.k_norm(k)
-
-        q, k = apply_rotary_emb(q, k, cos, sin)
+        q, k, v = self._project(x, cos, sin)
 
         if kv_cache is not None:
             past_k, past_v = kv_cache
@@ -67,6 +72,11 @@ class GQAAttention(nn.Module):
 
         new_cache = (k, v) if use_cache else None
         enable_gqa = self.n_kv_heads != self.n_heads
+
+        if kv_cache is not None and seq_len > 1 and attn_mask is None:
+            prefix = kv_cache[0].size(2)
+            queries = torch.arange(seq_len, device=x.device) + prefix
+            attn_mask = torch.arange(k.size(2), device=x.device) <= queries[:, None]
 
         if self.attn_backend == "flex" and kv_cache is None and attn_mask is not None:
             from torch.nn.attention.flex_attention import flex_attention

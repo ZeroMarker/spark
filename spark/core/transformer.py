@@ -9,6 +9,7 @@ from torch import nn
 
 import spark.modules  # noqa: F401  # Ensure built-in plugins are registered
 from spark.config import SparkConfig
+from spark.core.cache import LayerCache, MemoryCache
 from spark.core.norm import RMSNorm
 from spark.core.registry import RECURRENCE_REGISTRY
 from spark.core.rope import RotaryEmbedding
@@ -24,7 +25,7 @@ class SparkModel(nn.Module):
 
         self.embed_tokens = nn.Embedding(config.vocab_size, config.d_model)
         self.rope = RotaryEmbedding(
-            head_dim=config.head_dim,
+            head_dim=config.mla_rope_dim if config.mixer_type == "mla" else config.head_dim,
             max_seq_len=config.max_seq_len,
             theta=config.rope_theta,
         )
@@ -95,14 +96,17 @@ class SparkModel(nn.Module):
         doc_ids: torch.Tensor | None = None,
         attn_mask: Any = None,
         targets: torch.Tensor | None = None,
-        kv_caches: list[tuple[torch.Tensor, torch.Tensor]] | None = None,
+        kv_caches: list[LayerCache] | None = None,
         use_cache: bool = False,
-    ) -> tuple[torch.Tensor | None, torch.Tensor | None, list[tuple[torch.Tensor, torch.Tensor]] | None]:
+    ) -> tuple[torch.Tensor | None, torch.Tensor | None, list[LayerCache] | None]:
         bsz, seq_len = input_ids.shape
         device = input_ids.device
 
         if position_ids is None:
-            past_len = kv_caches[0][0].shape[2] if kv_caches is not None else 0
+            past_len = 0
+            if kv_caches:
+                first = kv_caches[0]
+                past_len = first.length if isinstance(first, MemoryCache) else first[0].size(2)
             position_ids = (
                 torch.arange(past_len, past_len + seq_len, device=device, dtype=torch.int64)
                 .unsqueeze(0)

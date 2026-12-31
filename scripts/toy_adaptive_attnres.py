@@ -32,6 +32,7 @@ import torch
 
 from spark.config import SparkConfig
 from spark.core.transformer import SparkModel
+from spark.experiment import gpu_metadata, require_gpu
 
 SEP_EASY = 16
 SEP_HARD = 17
@@ -74,6 +75,7 @@ def generate_batch(
 class EvalSnapshot:
     step: int
     train_loss: float
+    step_cost_weight: float
     easy_acc: float
     hard_acc: float
     easy_steps: float | None
@@ -140,12 +142,24 @@ def _evaluate(
     return EvalSnapshot(
         step=step,
         train_loss=train_loss,
+        step_cost_weight=float(getattr(model.backbone, "step_cost_weight", 0.0)),
         easy_acc=easy_acc,
         hard_acc=hard_acc,
         easy_steps=easy_steps,
         hard_steps=hard_steps,
         iter_attn_mean=iter_attn_mean,
     )
+
+
+def scheduled_step_cost(step: int, target: float, delay: int, warmup: int) -> float:
+    """One-based updates. Hold at zero, ramp to target, then stay there."""
+    if delay < 0 or warmup < 0:
+        raise ValueError("Step cost delay and warmup must be non-negative")
+    if step <= delay:
+        return 0.0
+    if warmup == 0 or step >= delay + warmup:
+        return target
+    return target * ((step - delay) / warmup)
 
 
 def run_experiment(
@@ -159,7 +173,11 @@ def run_experiment(
     seed: int,
     device: torch.device,
     use_compile: bool = False,
+    step_cost_delay: int = 0,
+    step_cost_warmup: int = 0,
+    checkpoint: Path | None = None,
 ) -> RunResult:
+    device = require_gpu(device)
     torch.manual_seed(seed)
     model = SparkModel(cfg).to(device)
     train_model: torch.nn.Module = (
@@ -179,6 +197,11 @@ def run_experiment(
     history: list[EvalSnapshot] = []
 
     for step in range(1, steps + 1):
+        if cfg.recurrence_type == "adaptive_looped":
+            weight = scheduled_step_cost(
+                step, cfg.halt_step_cost_weight, step_cost_delay, step_cost_warmup
+            )
+            model.backbone.step_cost_weight.fill_(weight)
         inputs, targets, _, _ = generate_batch(batch_size, device)
         optimizer.zero_grad(set_to_none=True)
         with amp_ctx:
@@ -196,8 +219,25 @@ def run_experiment(
         if step == 1 or step % eval_every == 0 or step == steps:
             snap = _evaluate(model, eval_batch_size, device, use_amp, step=step, train_loss=val)
             history.append(snap)
+            if (
+                (step_cost_delay or step_cost_warmup)
+                and snap.hard_steps is not None
+                and snap.easy_steps is not None
+            ):
+                print(
+                    f"{name} step {step}/{steps} cost={snap.step_cost_weight:.5f} "
+                    f"easy={snap.easy_acc:.2%} hard={snap.hard_acc:.2%} "
+                    f"gap={snap.hard_steps - snap.easy_steps:+.3f}",
+                    flush=True,
+                )
 
     elapsed = time.perf_counter() - t0
+    if checkpoint is not None:
+        checkpoint.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(
+            {"model": model.state_dict(), "config": asdict(cfg), "seed": seed, "steps": steps},
+            checkpoint,
+        )
     last = history[-1]
     return RunResult(
         name=name,
@@ -339,6 +379,8 @@ def main() -> None:
     parser.add_argument("--loop-steps", type=int, default=4)
     parser.add_argument("--current-bias", type=float, default=2.0)
     parser.add_argument("--step-cost-weight", type=float, default=0.01)
+    parser.add_argument("--step-cost-delay", type=int, default=0, help="Initial zero-cost steps")
+    parser.add_argument("--step-cost-warmup", type=int, default=0, help="Linear ramp steps")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--compile", action="store_true")
     parser.add_argument(
@@ -355,8 +397,10 @@ def main() -> None:
     )
     parser.add_argument("--output-json", type=str, default=None)
     args = parser.parse_args()
+    if args.step_cost_delay < 0 or args.step_cost_warmup < 0:
+        parser.error("Step cost delay and warmup must be non-negative")
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = require_gpu()
     common = build_common_kwargs(d_model=args.d_model, d_ff=args.d_ff)
 
     jobs: list[tuple[str, SparkConfig]] = []
@@ -408,6 +452,8 @@ def main() -> None:
             seed=args.seed,
             device=device,
             use_compile=args.compile,
+            step_cost_delay=args.step_cost_delay,
+            step_cost_warmup=args.step_cost_warmup,
         )
         results.append(res)
         steps_str = (
@@ -429,7 +475,7 @@ def main() -> None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "meta": {
-                "device": str(device),
+                **gpu_metadata(device),
                 "mode": args.mode,
                 "steps": args.steps,
                 "batch_size": args.batch_size,
@@ -437,6 +483,13 @@ def main() -> None:
                 "d_ff": args.d_ff,
                 "loop_steps": args.loop_steps,
                 "seed": args.seed,
+                "lr": args.lr,
+                "eval_every": args.eval_every,
+                "eval_batch_size": args.eval_batch_size,
+                "current_bias": args.current_bias,
+                "step_cost_weight": args.step_cost_weight,
+                "step_cost_delay": args.step_cost_delay,
+                "step_cost_warmup": args.step_cost_warmup,
             },
             "results": [asdict(r) for r in results],
         }

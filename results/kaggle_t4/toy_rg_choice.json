@@ -1,0 +1,46 @@
+{
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "steps": 1000,
+  "four_choice": true,
+  "seed": 42,
+  "batch_size": 8,
+  "eval_size": 512,
+  "results": [
+    {
+      "mixer": "gqa",
+      "params": 19680,
+      "summary_acc": 0.6640625,
+      "lookup_acc": 0.287109375,
+      "slots_per_layer": 258,
+      "cache_ratio": 1.0
+    },
+    {
+      "mixer": "gqa_sliding_window",
+      "params": 19680,
+      "summary_acc": 0.244140625,
+      "lookup_acc": 0.26953125,
+      "slots_per_layer": 32,
+      "cache_ratio": 0.12403100775193798
+    },
+    {
+      "mixer": "rg_memory",
+      "params": 19744,
+      "summary_acc": 0.244140625,
+      "lookup_acc": 0.255859375,
+      "slots_per_layer": 39,
+      "cache_ratio": 0.1511627906976744
+    },
+    {
+      "mixer": "rg_memory_unfold",
+      "params": 19744,
+      "summary_acc": 0.244140625,
+      "lookup_acc": 0.236328125,
+      "slots_per_layer": 59,
+      "cache_ratio": 0.22868217054263565
+    }
+  ],
+  "meets_thresholds": false
+}

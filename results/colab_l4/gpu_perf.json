@@ -1,0 +1,1045 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA L4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "dtype": "fp32",
+  "warmup": 30,
+  "timed": 200,
+  "samples": 2048,
+  "threshold": 0.9,
+  "rows": [
+    {
+      "seed": 42,
+      "batch": 1,
+      "mode": "fixed",
+      "median_ms": 9.245353999999999,
+      "p95_ms": 9.599112,
+      "peak_bytes": 13084160,
+      "tokens_s": 2263.9123075120083,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 1,
+      "mode": "compiled",
+      "first_ms": 21458.977432,
+      "median_ms": 3.254957,
+      "p95_ms": 3.346973,
+      "peak_bytes": 13432832,
+      "tokens_s": 6433.382052365503,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 1,
+      "mode": "batch_exit",
+      "median_ms": 10.429753999999999,
+      "p95_ms": 12.638052,
+      "peak_bytes": 13774336,
+      "tokens_s": 2046.2454472232444,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 2.81982421875,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 1,
+      "mode": "compact",
+      "median_ms": 10.428564000000001,
+      "p95_ms": 12.861815,
+      "peak_bytes": 13763072,
+      "tokens_s": 2074.166194708668,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 2.81982421875,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 8,
+      "mode": "fixed",
+      "median_ms": 11.8071625,
+      "p95_ms": 12.292647,
+      "peak_bytes": 15498240,
+      "tokens_s": 14176.016652526258,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 8,
+      "mode": "compiled",
+      "first_ms": 15394.912401,
+      "median_ms": 3.165285,
+      "p95_ms": 3.293502,
+      "peak_bytes": 15206912,
+      "tokens_s": 52802.51244160378,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 8,
+      "mode": "batch_exit",
+      "median_ms": 12.2317275,
+      "p95_ms": 12.777937,
+      "peak_bytes": 15521280,
+      "tokens_s": 13725.49787742324,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 3.9609375,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 8,
+      "mode": "compact",
+      "median_ms": 12.7886935,
+      "p95_ms": 13.142979,
+      "peak_bytes": 15086080,
+      "tokens_s": 13215.521095241722,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 2.81982421875,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 32,
+      "mode": "fixed",
+      "median_ms": 11.903015,
+      "p95_ms": 11.997358,
+      "peak_bytes": 21440000,
+      "tokens_s": 56446.006521223935,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 32,
+      "mode": "compiled",
+      "first_ms": 15315.18403,
+      "median_ms": 3.0081585000000004,
+      "p95_ms": 3.067726,
+      "peak_bytes": 21292544,
+      "tokens_s": 223457.79567327414,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 32,
+      "mode": "batch_exit",
+      "median_ms": 12.144655,
+      "p95_ms": 12.329317,
+      "peak_bytes": 21508096,
+      "tokens_s": 55245.20393037005,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 32,
+      "mode": "compact",
+      "median_ms": 12.4740145,
+      "p95_ms": 12.829619,
+      "peak_bytes": 19038720,
+      "tokens_s": 53745.42226365056,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 2.81982421875,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 43,
+      "batch": 1,
+      "mode": "fixed",
+      "median_ms": 12.181505,
+      "p95_ms": 12.639107,
+      "peak_bytes": 14307840,
+      "tokens_s": 1713.7863246452637,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 1,
+      "mode": "compiled",
+      "first_ms": 3.932664,
+      "median_ms": 3.2786825,
+      "p95_ms": 3.344728,
+      "peak_bytes": 13494784,
+      "tokens_s": 6398.900929651676,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 1,
+      "mode": "batch_exit",
+      "median_ms": 10.879849,
+      "p95_ms": 13.04388,
+      "peak_bytes": 13838848,
+      "tokens_s": 2006.4054733594796,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 2.81640625,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 1,
+      "mode": "compact",
+      "median_ms": 10.632858500000001,
+      "p95_ms": 13.184552,
+      "peak_bytes": 13827584,
+      "tokens_s": 2043.3882752112786,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 2.81640625,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 8,
+      "mode": "fixed",
+      "median_ms": 12.0650105,
+      "p95_ms": 12.476296,
+      "peak_bytes": 15498240,
+      "tokens_s": 13858.485004277818,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 8,
+      "mode": "compiled",
+      "first_ms": 3.975275,
+      "median_ms": 3.122871,
+      "p95_ms": 3.176571,
+      "peak_bytes": 15198208,
+      "tokens_s": 53674.131780463176,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 8,
+      "mode": "batch_exit",
+      "median_ms": 12.2235355,
+      "p95_ms": 12.375474,
+      "peak_bytes": 15512576,
+      "tokens_s": 14322.125543617,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 3.72265625,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 8,
+      "mode": "compact",
+      "median_ms": 12.5509485,
+      "p95_ms": 13.008326,
+      "peak_bytes": 15077376,
+      "tokens_s": 13872.702246057132,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 2.81640625,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 32,
+      "mode": "fixed",
+      "median_ms": 11.682723,
+      "p95_ms": 11.827021,
+      "peak_bytes": 21431296,
+      "tokens_s": 57495.020892689565,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 32,
+      "mode": "compiled",
+      "first_ms": 3.672281,
+      "median_ms": 2.978077,
+      "p95_ms": 3.100749,
+      "peak_bytes": 21263872,
+      "tokens_s": 224616.21774717307,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 32,
+      "mode": "batch_exit",
+      "median_ms": 12.099052,
+      "p95_ms": 12.309963,
+      "peak_bytes": 21479424,
+      "tokens_s": 55362.80746523448,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 32,
+      "mode": "compact",
+      "median_ms": 12.569492499999999,
+      "p95_ms": 13.100659,
+      "peak_bytes": 19038720,
+      "tokens_s": 53267.279264818804,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 2.81640625,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 44,
+      "batch": 1,
+      "mode": "fixed",
+      "median_ms": 11.9708965,
+      "p95_ms": 12.162387,
+      "peak_bytes": 14307840,
+      "tokens_s": 1750.027106461523,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 1,
+      "mode": "compiled",
+      "first_ms": 3.941566,
+      "median_ms": 3.249639,
+      "p95_ms": 3.404773,
+      "peak_bytes": 13494784,
+      "tokens_s": 6422.274630769593,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 1,
+      "mode": "batch_exit",
+      "median_ms": 12.262863,
+      "p95_ms": 12.580195,
+      "peak_bytes": 13838848,
+      "tokens_s": 1839.1032054603343,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 3.4326171875,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 1,
+      "mode": "compact",
+      "median_ms": 12.801095499999999,
+      "p95_ms": 12.972093,
+      "peak_bytes": 13827584,
+      "tokens_s": 1780.0729529841283,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 3.4326171875,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 8,
+      "mode": "fixed",
+      "median_ms": 12.189506000000002,
+      "p95_ms": 12.629451,
+      "peak_bytes": 15498240,
+      "tokens_s": 13717.460483339979,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 8,
+      "mode": "compiled",
+      "first_ms": 3.923609,
+      "median_ms": 3.113943,
+      "p95_ms": 3.223149,
+      "peak_bytes": 15198208,
+      "tokens_s": 53711.2643752804,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 8,
+      "mode": "batch_exit",
+      "median_ms": 12.320035,
+      "p95_ms": 12.553402,
+      "peak_bytes": 15512576,
+      "tokens_s": 13602.34905248777,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 8,
+      "mode": "compact",
+      "median_ms": 12.680173499999999,
+      "p95_ms": 13.213406,
+      "peak_bytes": 15421952,
+      "tokens_s": 13162.691939093691,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 3.4326171875,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 32,
+      "mode": "fixed",
+      "median_ms": 11.9460425,
+      "p95_ms": 12.127259,
+      "peak_bytes": 21431296,
+      "tokens_s": 56128.70372570399,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 32,
+      "mode": "compiled",
+      "first_ms": 3.758142,
+      "median_ms": 3.0013769999999997,
+      "p95_ms": 3.092838,
+      "peak_bytes": 21263872,
+      "tokens_s": 223392.97538495137,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 32,
+      "mode": "batch_exit",
+      "median_ms": 12.286242,
+      "p95_ms": 12.75525,
+      "peak_bytes": 21479424,
+      "tokens_s": 54420.85257024427,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 32,
+      "mode": "compact",
+      "median_ms": 12.699803,
+      "p95_ms": 12.903494,
+      "peak_bytes": 19737600,
+      "tokens_s": 52813.33132405328,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 3.4326171875,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    }
+  ],
+  "profiles": {
+    "fixed_1": {
+      "gpu_events_per_call": 464.0,
+      "trace_active_fraction": 0.05275572304534323,
+      "gpu_us_sum": 927.8882000000508,
+      "top_gpu_us": [
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          166.16200000000998
+        ],
+        [
+          "ampere_sgemm_32x32_sliced1x4_tn",
+          115.34780000000829
+        ],
+        [
+          "void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, float, false, float, float, float, true, false, false, false>(cublasLt:",
+          106.98879999998722
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          83.99879999998846
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::P",
+          52.17239999999692
+        ],
+        [
+          "ampere_sgemm_64x32_sliced1x4_tn",
+          46.477200000005546
+        ]
+      ],
+      "syncs_per_call": 0.4,
+      "sync_cpu_us": 4.526600000000326,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          3343.478999999997
+        ],
+        [
+          "aten::mul",
+          1269.7241999999642
+        ],
+        [
+          "aten::mm",
+          1013.8234000000291
+        ],
+        [
+          "aten::add",
+          855.70979999999
+        ],
+        [
+          "aten::mean",
+          562.4548000000201
+        ],
+        [
+          "aten::pow",
+          559.6974000000216
+        ]
+      ]
+    },
+    "compiled_1": {
+      "gpu_events_per_call": 160.0,
+      "trace_active_fraction": 0.06728323522925145,
+      "gpu_us_sum": 424.8452000000049,
+      "top_gpu_us": [
+        [
+          "ampere_sgemm_32x32_sliced1x4_tn",
+          115.35280000000184
+        ],
+        [
+          "void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, float, false, float, float, float, true, false, false, false>(cublasLt:",
+          106.88680000000211
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::P",
+          50.65620000000165
+        ],
+        [
+          "ampere_sgemm_64x32_sliced1x4_tn",
+          46.71399999999659
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor",
+          12.377799999999578
+        ],
+        [
+          "triton_per_fused__unsafe_view_add_arange_cat_expand_index_mean_mul_neg_pow_rsqrt_slice_transpose_unsqueeze_view_2",
+          7.60320000000311
+        ]
+      ],
+      "syncs_per_call": 0.4,
+      "sync_cpu_us": 3.065000000000873,
+      "top_cpu_us": [
+        [
+          "## Call CompiledFxGraph fqvrnuhwtarbviyz7ou4yakv66iyy6xyaxdwezif6zxa5zowhqft ##",
+          2368.3466
+        ],
+        [
+          "aten::mm",
+          909.2631999999873
+        ],
+        [
+          "cudaLaunchKernel",
+          538.5746000000102
+        ],
+        [
+          "Activity Buffer Request",
+          403.91580000000005
+        ],
+        [
+          "cuLaunchKernel",
+          370.7196000000008
+        ],
+        [
+          "cudaLaunchKernelExC",
+          225.58219999999838
+        ]
+      ]
+    },
+    "batch_exit_1": {
+      "gpu_events_per_call": 319.0,
+      "trace_active_fraction": 0.055813885337924106,
+      "gpu_us_sum": 633.8527999999816,
+      "top_gpu_us": [
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          110.99919999999753
+        ],
+        [
+          "ampere_sgemm_32x32_sliced1x4_tn",
+          78.45060000000203
+        ],
+        [
+          "void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, float, false, float, float, float, true, false, false, false>(cublasLt:",
+          72.74879999998632
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          57.13200000000235
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::P",
+          34.74579999999933
+        ],
+        [
+          "ampere_sgemm_64x32_sliced1x4_tn",
+          31.077999999991963
+        ]
+      ],
+      "syncs_per_call": 2.4,
+      "sync_cpu_us": 15.599800000002324,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          2215.1433999999886
+        ],
+        [
+          "aten::mul",
+          845.0591999999964
+        ],
+        [
+          "aten::mm",
+          718.3504000000098
+        ],
+        [
+          "aten::add",
+          566.7432000000042
+        ],
+        [
+          "aten::mean",
+          381.0074000000045
+        ],
+        [
+          "aten::pow",
+          376.85340000001764
+        ]
+      ]
+    },
+    "compact_1": {
+      "gpu_events_per_call": 314.0,
+      "trace_active_fraction": 0.05742448793879768,
+      "gpu_us_sum": 632.1315999999891,
+      "top_gpu_us": [
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          106.44260000000081
+        ],
+        [
+          "ampere_sgemm_32x32_sliced1x4_tn",
+          78.7207999999984
+        ],
+        [
+          "void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, float, false, float, float, float, true, false, false, false>(cublasLt:",
+          72.86999999999941
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          52.8838000000021
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::P",
+          34.73279999999668
+        ],
+        [
+          "ampere_sgemm_64x32_sliced1x4_tn",
+          31.00819999999994
+        ]
+      ],
+      "syncs_per_call": 2.4,
+      "sync_cpu_us": 14.976000000000932,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          2274.5173999999943
+        ],
+        [
+          "aten::mul",
+          799.1977999999934
+        ],
+        [
+          "aten::mm",
+          687.9015999999948
+        ],
+        [
+          "aten::add",
+          524.756799999998
+        ],
+        [
+          "Activity Buffer Request",
+          416.7772
+        ],
+        [
+          "aten::pow",
+          356.04319999998336
+        ]
+      ]
+    },
+    "fixed_32": {
+      "gpu_events_per_call": 424.0,
+      "trace_active_fraction": 0.06895900450456904,
+      "gpu_us_sum": 1107.904399999996,
+      "top_gpu_us": [
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          212.51680000001951
+        ],
+        [
+          "ampere_sgemm_64x32_sliced1x4_tn",
+          123.5595999999878
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::P",
+          113.66380000000018
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          95.53139999999514
+        ],
+        [
+          "ampere_sgemm_32x128_tn",
+          77.61879999999256
+        ],
+        [
+          "ampere_sgemm_32x32_sliced1x4_tn",
+          65.03679999999027
+        ]
+      ],
+      "syncs_per_call": 0.4,
+      "sync_cpu_us": 2.9945999999996276,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          3292.553800000022
+        ],
+        [
+          "aten::mul",
+          1244.0287999999691
+        ],
+        [
+          "aten::mm",
+          945.8812000000047
+        ],
+        [
+          "aten::add",
+          858.2765999999829
+        ],
+        [
+          "aten::mean",
+          580.4841999999929
+        ],
+        [
+          "aten::pow",
+          572.3210000000266
+        ]
+      ]
+    },
+    "compiled_32": {
+      "gpu_events_per_call": 120.0,
+      "trace_active_fraction": 0.08575190708327594,
+      "gpu_us_sum": 522.4118000000008,
+      "top_gpu_us": [
+        [
+          "ampere_sgemm_64x32_sliced1x4_tn",
+          122.71399999999942
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::P",
+          112.08980000000093
+        ],
+        [
+          "ampere_sgemm_32x128_tn",
+          76.9658000000016
+        ],
+        [
+          "ampere_sgemm_32x32_sliced1x4_tn",
+          65.04980000000124
+        ],
+        [
+          "void gemv2N_kernel<int, int, float, float, float, float, 128, 1, 2, 4, 1, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<floa",
+          13.241599999999561
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor",
+          12.383200000000771
+        ]
+      ],
+      "syncs_per_call": 0.4,
+      "sync_cpu_us": 2.735000000000582,
+      "top_cpu_us": [
+        [
+          "## Call CompiledFxGraph flzsr6guhjeunti7r7qhba55pum45xqzyzcjh2z2o7w2isjy2rxe ##",
+          2386.054600000011
+        ],
+        [
+          "aten::mm",
+          850.3953999999937
+        ],
+        [
+          "cudaLaunchKernel",
+          546.9035999999993
+        ],
+        [
+          "cuLaunchKernel",
+          478.6218000000032
+        ],
+        [
+          "aten::empty",
+          185.64980000000068
+        ],
+        [
+          "Activity Buffer Request",
+          121.3462
+        ]
+      ]
+    },
+    "batch_exit_32": {
+      "gpu_events_per_call": 436.0,
+      "trace_active_fraction": 0.06862029203929736,
+      "gpu_us_sum": 1128.1095999999968,
+      "top_gpu_us": [
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          212.46080000000114
+        ],
+        [
+          "ampere_sgemm_64x32_sliced1x4_tn",
+          123.39200000000142
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::P",
+          113.56200000000032
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          96.5014000000082
+        ],
+        [
+          "ampere_sgemm_32x128_tn",
+          77.65820000000086
+        ],
+        [
+          "ampere_sgemm_32x32_sliced1x4_tn",
+          65.01120000000168
+        ]
+      ],
+      "syncs_per_call": 3.4,
+      "sync_cpu_us": 20.883399999997163,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          3387.560400000024
+        ],
+        [
+          "aten::mul",
+          1259.4763999999727
+        ],
+        [
+          "aten::mm",
+          930.8051999999996
+        ],
+        [
+          "aten::add",
+          877.3397999999964
+        ],
+        [
+          "aten::mean",
+          579.052399999988
+        ],
+        [
+          "aten::pow",
+          539.4358000000082
+        ]
+      ]
+    },
+    "compact_32": {
+      "gpu_events_per_call": 452.0,
+      "trace_active_fraction": 0.06589566536281302,
+      "gpu_us_sum": 1142.4573999999423,
+      "top_gpu_us": [
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          201.27379999998345
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::P",
+          98.64340000000286
+        ],
+        [
+          "ampere_sgemm_64x32_sliced1x4_tn",
+          94.63639999999164
+        ],
+        [
+          "ampere_sgemm_32x32_sliced1x4_tn",
+          93.20319999999049
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          88.8961999999936
+        ],
+        [
+          "ampere_sgemm_32x128_tn",
+          63.97479999999759
+        ]
+      ],
+      "syncs_per_call": 3.4,
+      "sync_cpu_us": 21.101200000000972,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          3519.192799999998
+        ],
+        [
+          "aten::mul",
+          1257.0742000000023
+        ],
+        [
+          "aten::mm",
+          963.0671999999886
+        ],
+        [
+          "aten::add",
+          854.3849999999914
+        ],
+        [
+          "aten::mean",
+          548.9484000000028
+        ],
+        [
+          "aten::pow",
+          545.4820000000009
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,1045 @@
+{
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "dtype": "fp32",
+  "warmup": 30,
+  "timed": 200,
+  "samples": 2048,
+  "threshold": 0.9,
+  "rows": [
+    {
+      "seed": 42,
+      "batch": 1,
+      "mode": "fixed",
+      "median_ms": 8.363953500000001,
+      "p95_ms": 9.333222,
+      "peak_bytes": 13084160,
+      "tokens_s": 2477.959120018095,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 1,
+      "mode": "compiled",
+      "first_ms": 20273.504208,
+      "median_ms": 2.935205,
+      "p95_ms": 3.178352,
+      "peak_bytes": 13432832,
+      "tokens_s": 7114.5418229814795,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 1,
+      "mode": "batch_exit",
+      "median_ms": 9.190526,
+      "p95_ms": 11.324973,
+      "peak_bytes": 13776896,
+      "tokens_s": 2328.098177762635,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 2.81982421875,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 1,
+      "mode": "compact",
+      "median_ms": 9.2859555,
+      "p95_ms": 11.710268,
+      "peak_bytes": 13763072,
+      "tokens_s": 2287.631523861316,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 2.81982421875,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 8,
+      "mode": "fixed",
+      "median_ms": 10.9926475,
+      "p95_ms": 12.042867,
+      "peak_bytes": 15498240,
+      "tokens_s": 15090.647105353077,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 8,
+      "mode": "compiled",
+      "first_ms": 13846.677042,
+      "median_ms": 2.707513,
+      "p95_ms": 2.953688,
+      "peak_bytes": 15206912,
+      "tokens_s": 61052.747904323995,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 8,
+      "mode": "batch_exit",
+      "median_ms": 11.6023975,
+      "p95_ms": 13.878866,
+      "peak_bytes": 15521280,
+      "tokens_s": 14130.083871812678,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 3.9609375,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 8,
+      "mode": "compact",
+      "median_ms": 11.540555999999999,
+      "p95_ms": 12.196116,
+      "peak_bytes": 15086080,
+      "tokens_s": 14551.606580453557,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 2.81982421875,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 32,
+      "mode": "fixed",
+      "median_ms": 11.171229499999999,
+      "p95_ms": 12.110009,
+      "peak_bytes": 21440000,
+      "tokens_s": 59271.38464789269,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 32,
+      "mode": "compiled",
+      "first_ms": 14334.689104,
+      "median_ms": 2.8186340000000003,
+      "p95_ms": 2.992039,
+      "peak_bytes": 21292544,
+      "tokens_s": 236575.47661320187,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 32,
+      "mode": "batch_exit",
+      "median_ms": 11.1750775,
+      "p95_ms": 11.903142,
+      "peak_bytes": 21508096,
+      "tokens_s": 59590.8573934823,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 42,
+      "batch": 32,
+      "mode": "compact",
+      "median_ms": 12.2915695,
+      "p95_ms": 13.821359,
+      "peak_bytes": 19038720,
+      "tokens_s": 53790.68444409939,
+      "hits": {
+        "easy": 2048,
+        "hard": 2048
+      },
+      "sequence_steps": 2.81982421875,
+      "weights_sha256": "5c7bcf78c935adac8f88af1e879a80697c16736c8913fca217e92ce27742685e"
+    },
+    {
+      "seed": 43,
+      "batch": 1,
+      "mode": "fixed",
+      "median_ms": 10.8021315,
+      "p95_ms": 11.62204,
+      "peak_bytes": 14307840,
+      "tokens_s": 1922.630124611637,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 1,
+      "mode": "compiled",
+      "first_ms": 3.382144,
+      "median_ms": 2.7528370000000004,
+      "p95_ms": 3.029671,
+      "peak_bytes": 13494784,
+      "tokens_s": 7485.822226993187,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 1,
+      "mode": "batch_exit",
+      "median_ms": 9.3314265,
+      "p95_ms": 11.59407,
+      "peak_bytes": 13838848,
+      "tokens_s": 2293.9989377222814,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 2.81640625,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 1,
+      "mode": "compact",
+      "median_ms": 9.624419499999998,
+      "p95_ms": 12.12194,
+      "peak_bytes": 13827584,
+      "tokens_s": 2244.0322099214936,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 2.81640625,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 8,
+      "mode": "fixed",
+      "median_ms": 10.892883,
+      "p95_ms": 11.490055,
+      "peak_bytes": 15498240,
+      "tokens_s": 15321.954770301809,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 8,
+      "mode": "compiled",
+      "first_ms": 3.758869,
+      "median_ms": 2.7611065,
+      "p95_ms": 3.082276,
+      "peak_bytes": 15198208,
+      "tokens_s": 59684.553068531015,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 8,
+      "mode": "batch_exit",
+      "median_ms": 11.220863000000001,
+      "p95_ms": 12.442469,
+      "peak_bytes": 15512576,
+      "tokens_s": 15101.980234123752,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 3.72265625,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 8,
+      "mode": "compact",
+      "median_ms": 11.2660685,
+      "p95_ms": 11.842452,
+      "peak_bytes": 15077376,
+      "tokens_s": 15404.385516874861,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 2.81640625,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 32,
+      "mode": "fixed",
+      "median_ms": 11.473612,
+      "p95_ms": 12.300841,
+      "peak_bytes": 21431296,
+      "tokens_s": 58483.22064965657,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 32,
+      "mode": "compiled",
+      "first_ms": 3.751977,
+      "median_ms": 2.849348,
+      "p95_ms": 3.088708,
+      "peak_bytes": 21263872,
+      "tokens_s": 233694.00513845126,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 32,
+      "mode": "batch_exit",
+      "median_ms": 11.283032500000001,
+      "p95_ms": 12.017121,
+      "peak_bytes": 21479424,
+      "tokens_s": 59016.933673889784,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 43,
+      "batch": 32,
+      "mode": "compact",
+      "median_ms": 11.623151,
+      "p95_ms": 12.229707,
+      "peak_bytes": 19038720,
+      "tokens_s": 57382.34712605273,
+      "hits": {
+        "easy": 2048,
+        "hard": 2021
+      },
+      "sequence_steps": 2.81640625,
+      "weights_sha256": "6d3f7bee25a8d721982d576ecc40429b88084a0c35b7487dc132efe5ad795b88"
+    },
+    {
+      "seed": 44,
+      "batch": 1,
+      "mode": "fixed",
+      "median_ms": 11.281620499999999,
+      "p95_ms": 12.068139,
+      "peak_bytes": 14307840,
+      "tokens_s": 1866.7200789208714,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 1,
+      "mode": "compiled",
+      "first_ms": 3.408317,
+      "median_ms": 2.8516500000000002,
+      "p95_ms": 3.020142,
+      "peak_bytes": 13494784,
+      "tokens_s": 7329.899537182289,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 1,
+      "mode": "batch_exit",
+      "median_ms": 10.8831065,
+      "p95_ms": 11.545292,
+      "peak_bytes": 13838848,
+      "tokens_s": 2057.1178046386285,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 3.4326171875,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 1,
+      "mode": "compact",
+      "median_ms": 11.302235,
+      "p95_ms": 12.085174,
+      "peak_bytes": 13827584,
+      "tokens_s": 1984.2277609252537,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 3.4326171875,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 8,
+      "mode": "fixed",
+      "median_ms": 10.9128955,
+      "p95_ms": 12.211177,
+      "peak_bytes": 15498240,
+      "tokens_s": 15189.529160639506,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 8,
+      "mode": "compiled",
+      "first_ms": 3.63281,
+      "median_ms": 2.76983,
+      "p95_ms": 3.008224,
+      "peak_bytes": 15198208,
+      "tokens_s": 59677.22284569626,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 8,
+      "mode": "batch_exit",
+      "median_ms": 11.2697655,
+      "p95_ms": 11.845849,
+      "peak_bytes": 15512576,
+      "tokens_s": 14818.921054204813,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 8,
+      "mode": "compact",
+      "median_ms": 11.394981000000001,
+      "p95_ms": 11.850487,
+      "peak_bytes": 15421952,
+      "tokens_s": 14651.629372686886,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 3.4326171875,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 32,
+      "mode": "fixed",
+      "median_ms": 10.838213499999998,
+      "p95_ms": 11.2289,
+      "peak_bytes": 21431296,
+      "tokens_s": 61796.743517973584,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 32,
+      "mode": "compiled",
+      "first_ms": 3.545825,
+      "median_ms": 2.7990785000000002,
+      "p95_ms": 3.026326,
+      "peak_bytes": 21263872,
+      "tokens_s": 236884.51641354046,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "query_mismatches": 0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 32,
+      "mode": "batch_exit",
+      "median_ms": 11.1472185,
+      "p95_ms": 11.734467,
+      "peak_bytes": 21479424,
+      "tokens_s": 59863.19138831433,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 4.0,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    },
+    {
+      "seed": 44,
+      "batch": 32,
+      "mode": "compact",
+      "median_ms": 11.566285,
+      "p95_ms": 12.163455,
+      "peak_bytes": 19737600,
+      "tokens_s": 57665.7860843695,
+      "hits": {
+        "easy": 2048,
+        "hard": 2042
+      },
+      "sequence_steps": 3.4326171875,
+      "weights_sha256": "cdc6e7d367ffe6a41eae929cf7d178fa3ab1ccbaf8961c91c5057c04ac43c3ef"
+    }
+  ],
+  "profiles": {
+    "fixed_1": {
+      "gpu_events_per_call": 423.0,
+      "trace_active_fraction": 0.149736512504045,
+      "gpu_us_sum": 2354.759599999978,
+      "top_gpu_us": [
+        [
+          "volta_sgemm_32x32_sliced1x4_tn",
+          576.5006000000095
+        ],
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          415.92679999999257
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          275.44479999999754
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::P",
+          171.86939999999854
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::",
+          103.55019999999205
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorI",
+          103.03799999998627
+        ]
+      ],
+      "syncs_per_call": 0.4,
+      "sync_cpu_us": 3.5597999999998136,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          3056.1110000000003
+        ],
+        [
+          "aten::mul",
+          1115.5479999999745
+        ],
+        [
+          "aten::mm",
+          862.5057999999848
+        ],
+        [
+          "aten::add",
+          763.7688000000253
+        ],
+        [
+          "aten::arange",
+          664.6562000000021
+        ],
+        [
+          "aten::pow",
+          515.3041999999966
+        ]
+      ]
+    },
+    "compiled_1": {
+      "gpu_events_per_call": 119.0,
+      "trace_active_fraction": 0.1662631384255971,
+      "gpu_us_sum": 940.1004000000014,
+      "top_gpu_us": [
+        [
+          "volta_sgemm_32x32_sliced1x4_tn",
+          515.1346000000005
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::P",
+          153.14339999999973
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor",
+          28.63339999999826
+        ],
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, float, float, float, float, false, true, true, false, 5, false, cubla",
+          19.737399999999163
+        ],
+        [
+          "triton_per_fused__unsafe_view_add_arange_cat_expand_index_mean_mul_neg_pow_rsqrt_slice_transpose_unsqueeze_view_2",
+          18.419199999999815
+        ],
+        [
+          "triton_per_fused__unsafe_view_add_arange_cat_expand_index_mean_mul_neg_pow_rsqrt_slice_transpose_unsqueeze_view_1",
+          17.567599999999132
+        ]
+      ],
+      "syncs_per_call": 0.4,
+      "sync_cpu_us": 2.631199999999808,
+      "top_cpu_us": [
+        [
+          "## Call CompiledFxGraph f242bmgt7noj22d7cwsevtwai6bam2vfmaxqmbblx3jychplw6hv ##",
+          2186.9919999999975
+        ],
+        [
+          "aten::mm",
+          790.7744000000051
+        ],
+        [
+          "cudaLaunchKernel",
+          499.3806000000045
+        ],
+        [
+          "Activity Buffer Request",
+          405.004
+        ],
+        [
+          "cuLaunchKernel",
+          352.90039999999846
+        ],
+        [
+          "aten::empty",
+          161.48959999999505
+        ]
+      ]
+    },
+    "batch_exit_1": {
+      "gpu_events_per_call": 291.0,
+      "trace_active_fraction": 0.1485185470032887,
+      "gpu_us_sum": 1601.266200000025,
+      "top_gpu_us": [
+        [
+          "volta_sgemm_32x32_sliced1x4_tn",
+          387.5580000000038
+        ],
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          277.1264000000165
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          184.82739999999953
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::P",
+          114.23740000000518
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::",
+          67.99799999999885
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorI",
+          67.66580000000799
+        ]
+      ],
+      "syncs_per_call": 2.4,
+      "sync_cpu_us": 17.338000000000466,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          2131.2392000000254
+        ],
+        [
+          "aten::mul",
+          810.3247999999934
+        ],
+        [
+          "aten::mm",
+          628.4425999999996
+        ],
+        [
+          "aten::add",
+          584.1707999999953
+        ],
+        [
+          "aten::mean",
+          374.0605999999997
+        ],
+        [
+          "aten::pow",
+          356.44379999998716
+        ]
+      ]
+    },
+    "compact_1": {
+      "gpu_events_per_call": 286.0,
+      "trace_active_fraction": 0.14672063653692877,
+      "gpu_us_sum": 1593.5652000000032,
+      "top_gpu_us": [
+        [
+          "volta_sgemm_32x32_sliced1x4_tn",
+          390.47120000000575
+        ],
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          266.56800000000084
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          171.2929999999977
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::P",
+          114.90339999999958
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::",
+          68.07540000000583
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorI",
+          67.62779999999913
+        ]
+      ],
+      "syncs_per_call": 2.4,
+      "sync_cpu_us": 17.532200000000195,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          2226.6015999999972
+        ],
+        [
+          "aten::mul",
+          784.7129999999864
+        ],
+        [
+          "aten::mm",
+          661.9637999999887
+        ],
+        [
+          "aten::add",
+          545.3924000000006
+        ],
+        [
+          "Activity Buffer Request",
+          403.9028
+        ],
+        [
+          "aten::pow",
+          368.9331999999819
+        ]
+      ]
+    },
+    "fixed_32": {
+      "gpu_events_per_call": 429.0,
+      "trace_active_fraction": 0.25677440859306944,
+      "gpu_us_sum": 3910.325799999986,
+      "top_gpu_us": [
+        [
+          "volta_sgemm_128x32_tn",
+          668.2807999999919
+        ],
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          652.1076000000015
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::P",
+          444.52299999999315
+        ],
+        [
+          "volta_sgemm_128x64_tn",
+          366.20040000000415
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          347.0711999999919
+        ],
+        [
+          "volta_sgemm_32x32_sliced1x4_tn",
+          261.94579999999684
+        ]
+      ],
+      "syncs_per_call": 0.4,
+      "sync_cpu_us": 2.414400000000023,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          3034.590199999981
+        ],
+        [
+          "aten::mul",
+          1152.874600000017
+        ],
+        [
+          "aten::mm",
+          915.543399999995
+        ],
+        [
+          "aten::add",
+          795.8920000000245
+        ],
+        [
+          "aten::mean",
+          535.5598000000073
+        ],
+        [
+          "aten::pow",
+          532.4882000000174
+        ]
+      ]
+    },
+    "compiled_32": {
+      "gpu_events_per_call": 125.0,
+      "trace_active_fraction": 0.18970841193782645,
+      "gpu_us_sum": 1074.4702000000023,
+      "top_gpu_us": [
+        [
+          "volta_sgemm_128x32_tn",
+          299.5330000000014
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::P",
+          204.00880000000134
+        ],
+        [
+          "volta_sgemm_128x64_tn",
+          168.71400000000065
+        ],
+        [
+          "volta_sgemm_32x32_sliced1x4_tn",
+          122.89040000000074
+        ],
+        [
+          "triton_per_fused__unsafe_view_add_arange_cat_expand_index_mean_mul_neg_pow_rsqrt_slice_transpose_unsqueeze_view_2",
+          31.429800000002064
+        ],
+        [
+          "void gemv2N_kernel<int, int, float, float, float, float, 128, 1, 2, 4, 1, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<floa",
+          31.199400000000963
+        ]
+      ],
+      "syncs_per_call": 0.4,
+      "sync_cpu_us": 2.2986000000004423,
+      "top_cpu_us": [
+        [
+          "## Call CompiledFxGraph fbt7yswat2gxtcycnmbhgzz5dmskwphzsavlc7bkcyra2i4zxgqc ##",
+          2178.875199999997
+        ],
+        [
+          "aten::mm",
+          771.1486000000056
+        ],
+        [
+          "cudaLaunchKernel",
+          503.76939999999377
+        ],
+        [
+          "cuLaunchKernel",
+          460.9992000000022
+        ],
+        [
+          "aten::empty",
+          167.88519999999454
+        ],
+        [
+          "Activity Buffer Request",
+          132.6426
+        ]
+      ]
+    },
+    "batch_exit_32": {
+      "gpu_events_per_call": 441.0,
+      "trace_active_fraction": 0.21911891020305652,
+      "gpu_us_sum": 3376.91939999999,
+      "top_gpu_us": [
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          568.8782000000119
+        ],
+        [
+          "volta_sgemm_128x32_tn",
+          550.6975999999987
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::P",
+          364.7871999999962
+        ],
+        [
+          "volta_sgemm_128x64_tn",
+          305.56839999999943
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          296.30859999999547
+        ],
+        [
+          "volta_sgemm_32x32_sliced1x4_tn",
+          218.12899999999394
+        ]
+      ],
+      "syncs_per_call": 3.4,
+      "sync_cpu_us": 26.042200000002776,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          3107.141400000007
+        ],
+        [
+          "aten::mul",
+          1146.645799999988
+        ],
+        [
+          "aten::mm",
+          885.9860000000033
+        ],
+        [
+          "aten::add",
+          807.6268000000262
+        ],
+        [
+          "aten::pow",
+          527.6398000000427
+        ],
+        [
+          "aten::mean",
+          527.6013999999856
+        ]
+      ]
+    },
+    "compact_32": {
+      "gpu_events_per_call": 453.0,
+      "trace_active_fraction": 0.2574198914843964,
+      "gpu_us_sum": 4091.728200000031,
+      "top_gpu_us": [
+        [
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::bi",
+          628.3413999999905
+        ],
+        [
+          "volta_sgemm_128x32_tn",
+          571.4594000000078
+        ],
+        [
+          "fmha_cutlassF_f32_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::P",
+          437.2083999999959
+        ],
+        [
+          "volta_sgemm_32x32_sliced1x4_tn",
+          403.820000000006
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, ",
+          332.2240000000091
+        ],
+        [
+          "volta_sgemm_128x64_tn",
+          267.5012000000053
+        ]
+      ],
+      "syncs_per_call": 3.4,
+      "sync_cpu_us": 26.34320000000116,
+      "top_cpu_us": [
+        [
+          "cudaLaunchKernel",
+          3187.8623999999836
+        ],
+        [
+          "aten::mul",
+          1125.0207999999698
+        ],
+        [
+          "aten::mm",
+          870.4594000000019
+        ],
+        [
+          "aten::add",
+          766.1246000000036
+        ],
+        [
+          "aten::pow",
+          504.13260000000037
+        ],
+        [
+          "aten::mean",
+          493.51880000000244
+        ]
+      ]
+    }
+  }
+}
